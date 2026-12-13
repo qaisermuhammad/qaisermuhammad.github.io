@@ -1,57 +1,78 @@
-# Qaiser — Academic & Software Portfolio
+# Qaiser — Personal Academic Portfolio
 
-A responsive, single-page portfolio built with plain HTML, CSS, and JavaScript. No build step or backend is required.
+A responsive, single-page academic portfolio built with plain HTML, CSS, and JavaScript. No build step or backend is required.
 
 ## Run locally
 
 1. Extract the ZIP.
-2. Open this folder in VS Code.
+2. Open the `academic_portfolio` folder in VS Code.
 3. Open `index.html` in your browser. For a better local workflow, install the VS Code extension **Live Server**, right-click `index.html`, and choose **Open with Live Server**.
-
-## Included sections
-
-- Research profile and research themes
-- Journal publications and research manuscripts
-- Research software and reproducibility artifacts
-- Independently developed software and website projects
-- Researcher profiles and contact links
-
-## Project links included
-
-- FedSemGNN: https://github.com/qaisermuhammad/fedsemgnn
-- GN-THERM Zenodo artifact: https://zenodo.org/records/23537804
-- Ijaz & Co Management System live demo: https://ims-qaiser.vercel.app/
-- LedgerIQ / ACCA Hub admin portal: https://accahub.vercel.app/admin
-- Safi College of Medical Sciences: https://scms.edu.pk/
-
-The Ijaz & Co URL is presented as a live storefront demonstration, not as independent verification of all backend functionality. The ACCA Hub URL is explicitly identified as an admin portal.
 
 ## Before publishing
 
-Review the following details:
-- Public-facing name and professional title
-- Institutional affiliation and education details, if you want them displayed
-- Email address (`YOUR.EMAIL@EXAMPLE.COM`) — this remains a placeholder
-- CV link, if you want to provide one
-- Publication metadata such as author order, DOI, volume, issue, and pages, if you want to add them
+Search `index.html` for `TODO` and `PLACEHOLDER`, then update:
+- Your full public-facing name and preferred professional title.
+- Institutional affiliation and education details.
+- Email address (`YOUR.EMAIL@EXAMPLE.COM`).
+- Google Scholar and ORCID links.
+- CV link and verified publication / DOI URLs.
+- Publication status and author information.
+- Add a real portrait if you want one; the hero currently uses a CSS illustration and needs no image file.
 
-The second publication is linked to the supplied ScienceDirect record. The site does not invent missing bibliographic fields.
+The FedSemGNN GitHub URL is prefilled from the known public repository. Check all publication metadata and status labels before publishing. The site intentionally distinguishes published work from research in progress.
 
-## Publish to GitHub Pages
+## Publish
 
-1. Extract this ZIP.
-2. Open your `qaisermuhammad.github.io` GitHub repository.
-3. Upload the updated `index.html`, `styles.css`, `script.js`, and optionally `README.md` to the repository root.
-4. Commit the changes to the `main` branch.
-5. Wait for GitHub Pages to finish deploying. Then hard-refresh the site (`Ctrl+F5`) or check it in a private/incognito window.
+This is a static site. You can deploy the folder with GitHub Pages, Netlify, Cloudflare Pages, or another static host. Upload the contents of this folder, not the ZIP itself, to the host's site root.
 
 ## Files
 
 - `index.html` — page content and sections
-- `styles.css` — visual design, layout, and responsive styles
+- `styles.css` — design system, layout, responsive styles
 - `script.js` — mobile navigation, current year, and scroll reveal effects
-- `README.md` — setup and publishing instructions
 
-## Notes
+## Customization
 
-The portfolio is static. The linked third-party websites, admin portal, repositories, and Zenodo records are external resources; this site does not host their backend services.
+Colors and fonts are defined at the top of `styles.css` in `:root`. Change the CSS variables there to re-theme the site.
+
+
+## Updating the live GitHub Pages site
+
+1. Extract this ZIP.
+2. Open the `academic_portfolio` folder.
+3. In your `qaisermuhammad.github.io` GitHub repository, choose **Add file → Upload files**.
+4. Upload the updated `index.html`, `styles.css`, and `script.js` from this folder (and optionally `README.md`).
+5. Commit the changes to `main`. GitHub Pages will redeploy automatically.
+
+The layout update tightens the hero composition, centers the network illustration within its column, and reduces excess vertical spacing. Content-heavy sections remain naturally scrollable rather than being forcibly compressed into one screen.
+
+
+## Additional portfolio entries
+
+- Safi College of Medical Sciences: institutional website design and development, linked to https://scms.edu.pk/.
+- GN-THERM: software, models, derived inputs, and experimental results hosted on Zenodo (https://zenodo.org/records/23537804; DOI: 10.5281/zenodo.23537804).
+
+
+## Latest update: projects and researcher profiles
+
+This version includes the SCMS institutional website and GN-THERM Zenodo artifact in the Projects section, and the supplied ORCID and Google Scholar profile links in Contact.
+
+When updating GitHub Pages, upload **both `index.html` and `styles.css`** from this ZIP to the repository root and commit them to `main`. If the old version remains visible, hard-refresh the page (Ctrl+F5) or open it in a private/incognito window after the Pages deployment completes.
+
+
+## Publication and project content
+
+The Publications section lists exactly two published papers:
+1. FedSemGNN — https://www.sciencedirect.com/science/article/abs/pii/S1389128626003270
+2. On-policy planner priors — https://www.sciencedirect.com/science/article/abs/pii/S1389128626010078
+
+Other manuscripts under review are intentionally excluded from the published-publications list.
+
+The Projects section includes:
+- FedSemGNN source repository: https://github.com/qaisermuhammad/fedsemgnn
+- GN-THERM research artifact: https://zenodo.org/records/23537804
+- Ijaz & Co Management System live demo: https://ims-qaiser.vercel.app/
+- LedgerIQ / ACCA Hub admin portal: https://accahub.vercel.app/admin
+- Safi College of Medical Sciences website: https://scms.edu.pk/
+
+All listed software projects are presented as self-developed projects. The Ijaz & Co live demo is described only by what is visible on the public site; backend functionality has not been independently audited. The ACCA Hub link is explicitly identified as an admin portal.
