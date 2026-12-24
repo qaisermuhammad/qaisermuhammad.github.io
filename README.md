@@ -1,50 +1,80 @@
-# Qaiser Muhammad — Academic & Software Portfolio
+# Qaiser — Personal Academic Portfolio
 
-A responsive, data-driven personal portfolio built with HTML, CSS, and vanilla JavaScript.
+A responsive, single-page academic portfolio built with plain HTML, CSS, and JavaScript. No build step or backend is required.
 
-## Personalization
+The page uses an editorial portfolio layout: a dark profile and section-navigation rail on desktop, with a sticky horizontal section nav on smaller screens. The existing research, publication, project, profile, and contact content remains in `index.html`; the layout and colors are styled in `styles.css`.
 
-Most page content is stored in `site-data.js`. Update this file to change profile details, research interests, the two published-paper entries, projects, links, skills, and contact text. Layout and interactions are implemented in `app.js` and `styles.css`.
+## Run locally
 
-## Published papers
+1. Extract the ZIP.
+2. Open the `academic_portfolio` folder in VS Code.
+3. Open `index.html` in your browser. For a better local workflow, install the VS Code extension **Live Server**, right-click `index.html`, and choose **Open with Live Server**.
 
-The portfolio intentionally lists exactly these two published papers:
+## Before publishing
 
-1. **FedSemGNN: A scalable, semantic-aware federated RL framework for efficient 6G edge orchestration.**  
-   https://www.sciencedirect.com/science/article/abs/pii/S1389128626003270
+Search `index.html` for `TODO` and `PLACEHOLDER`, then update:
+- Your full public-facing name and preferred professional title.
+- Institutional affiliation and education details.
+- Email address (`YOUR.EMAIL@EXAMPLE.COM`).
+- Google Scholar and ORCID links.
+- CV link and verified publication / DOI URLs.
+- Publication status and author information.
+- Add a real portrait if you want one; the hero currently uses a CSS illustration and needs no image file.
 
-2. **On-policy planner priors for reinforcement-learning edge scheduling: A corrected benchmark and a negative result against bin-packing.**  
-   https://www.sciencedirect.com/science/article/abs/pii/S1389128626010078
+The FedSemGNN GitHub URL is prefilled from the known public repository. Check all publication metadata and status labels before publishing. The site intentionally distinguishes published work from research in progress.
 
-Other manuscripts under review are not listed as published papers.
+## Publish
 
-## Websites and projects
+This is a static site. You can deploy the folder with GitHub Pages, Netlify, Cloudflare Pages, or another static host. Upload the contents of this folder, not the ZIP itself, to the host's site root.
 
-The Publications section is separate from Projects. It lists exactly the two published journal papers above; manuscripts under review are excluded.
+## Files
 
-- Ijaz & Co Management System: https://ims-qaiser.vercel.app/
-- LedgerIQ / ACCA Hub (admin portal): https://accahub.vercel.app/admin
-- Safi College of Medical Sciences: https://scms.edu.pk/
-- FedSemGNN source code: https://github.com/qaisermuhammad/fedsemgnn
-- GN-THERM Zenodo record: https://zenodo.org/records/23537804
+- `index.html` — page content and sections
+- `styles.css` — design system, layout, responsive styles
+- `script.js` — mobile navigation, current year, and scroll reveal effects
 
-## Academic profiles
+## Customization
 
-- GitHub: https://github.com/qaisermuhammad
-- Google Scholar: https://scholar.google.com/citations?hl=en&user=KZeJAhYAAAAJ
-- ORCID: https://orcid.org/0009-0003-6685-8026
+Colors and fonts are defined at the top of `styles.css` in `:root`. Change the CSS variables there to re-theme the site.
 
-## Deploy with GitHub Pages
 
-1. Upload the contents of this folder to the root of the GitHub Pages repository.
-2. In GitHub, open **Settings → Pages**.
-3. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. Wait for deployment and hard-refresh the site.
+## Updating the live GitHub Pages site
 
-The site is static and has no build step. Keep `index.html`, `styles.css`, `app.js`, `site-data.js`, and the `assets/` directory together.
+1. Extract this ZIP.
+2. Open the `academic_portfolio` folder.
+3. In your `qaisermuhammad.github.io` GitHub repository, choose **Add file → Upload files**.
+4. Upload the updated `index.html`, `styles.css`, and `script.js` from this folder (and optionally `README.md`).
+5. Commit the changes to `main`. GitHub Pages will redeploy automatically.
 
-## Notes
+The layout update tightens the hero composition, centers the network illustration within its column, and reduces excess vertical spacing. Content-heavy sections remain naturally scrollable rather than being forcibly compressed into one screen.
 
-- The email field is intentionally blank because no public contact email was provided.
-- Project descriptions are based on information supplied by the owner; public demo links should not be interpreted as independent verification of all backend functionality.
-- The two listed journal papers are the only papers represented as published.
+
+## Additional portfolio entries
+
+- Safi College of Medical Sciences: institutional website design and development, linked to https://scms.edu.pk/.
+- GN-THERM: software, models, derived inputs, and experimental results hosted on Zenodo (https://zenodo.org/records/23537804; DOI: 10.5281/zenodo.23537804).
+
+
+## Latest update: projects and researcher profiles
+
+This version includes the SCMS institutional website and GN-THERM Zenodo artifact in the Projects section, and the supplied ORCID and Google Scholar profile links in Contact.
+
+When updating GitHub Pages, upload **both `index.html` and `styles.css`** from this ZIP to the repository root and commit them to `main`. If the old version remains visible, hard-refresh the page (Ctrl+F5) or open it in a private/incognito window after the Pages deployment completes.
+
+
+## Publication and project content
+
+The Publications section lists exactly two published papers:
+1. FedSemGNN — https://www.sciencedirect.com/science/article/abs/pii/S1389128626003270
+2. On-policy planner priors — https://www.sciencedirect.com/science/article/abs/pii/S1389128626010078
+
+Other manuscripts under review are intentionally excluded from the published-publications list.
+
+The Projects section includes:
+- FedSemGNN source repository: https://github.com/qaisermuhammad/fedsemgnn
+- GN-THERM research artifact: https://zenodo.org/records/23537804
+- Ijaz & Co Management System live demo: https://ims-qaiser.vercel.app/
+- LedgerIQ / ACCA Hub admin portal: https://accahub.vercel.app/admin
+- Safi College of Medical Sciences website: https://scms.edu.pk/
+
+All listed software projects are presented as self-developed projects. The Ijaz & Co live demo is described only by what is visible on the public site; backend functionality has not been independently audited. The ACCA Hub link is explicitly identified as an admin portal.
