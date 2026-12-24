@@ -84,9 +84,10 @@
 
   const SECTIONS = [
     { id: "home", index: "01", navLabel: "Home", short: "Home", kicker: "Hello" },
-    { id: "projects", index: "02", navLabel: "Projects", short: "Projects", kicker: "Selected Projects" },
-    { id: "about", index: "03", navLabel: "About", short: "About", kicker: "About Me" },
-    { id: "contact", index: "04", navLabel: "Contact", short: "Contact", kicker: "Contact" },
+    { id: "publications", index: "02", navLabel: "Publications", short: "Papers", kicker: "Published Research" },
+    { id: "projects", index: "03", navLabel: "Projects", short: "Projects", kicker: "Selected Projects" },
+    { id: "about", index: "04", navLabel: "About", short: "About", kicker: "About Me" },
+    { id: "contact", index: "05", navLabel: "Contact", short: "Contact", kicker: "Contact" },
   ];
 
   const sectionById = (id) => SECTIONS.find((item) => item.id === id);
@@ -289,6 +290,51 @@
       </section>`;
   }
 
+  function renderPublications() {
+    const publications = (Array.isArray(DATA.publications) ? DATA.publications : []).filter(Boolean);
+    const cards = publications.map((paper, index) => {
+      const number = String(index + 1).padStart(2, "0");
+      const links = (Array.isArray(paper.links) ? paper.links : []).filter(
+        (link) => link && link.label && safeUrl(link.url)
+      );
+      return `
+        <article class="project publication-card reveal" style="--delay: ${Math.min(index * 0.08, 0.16).toFixed(2)}s">
+          <div class="project__cover project__cover--cobalt">
+            <div class="project__cover-top">
+              <span class="project__case">Publication ${number}</span>
+              <span class="project__category">${esc(paper.journal || "Published research")}</span>
+            </div>
+            <span class="project__index" aria-hidden="true">${number}</span>
+            <span class="project__art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="project__body">
+            <div class="project__title-row">
+              <h3 class="project__title">${esc(paper.title || "")}</h3>
+              ${paper.year ? `<span class="project__year">${esc(paper.year)}</span>` : ""}
+            </div>
+            ${paper.summary ? `<p class="project__blurb">${rich(paper.summary)}</p>` : ""}
+            <div class="project__outcome">
+              <span class="project__outcome-value">${esc(paper.journal || "Published")}</span>
+              <span class="project__outcome-label">Published journal article</span>
+            </div>
+            ${links.length ? `<ul class="project__links" aria-label="Publication links">${links.map((link) =>
+              `<li><a href="${esc(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)}${ICONS.arrowUpRight}</a></li>`
+            ).join("")}</ul>` : ""}
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <section class="section" id="publications" aria-labelledby="publications-title">
+        ${sectionHead("publications", publications.length ? "2 published papers" : "")}
+        <div class="section-intro">
+          <h2 class="section-title reveal" id="publications-title">Published <em>research.</em></h2>
+          <p class="section-lede reveal" style="--delay: 0.06s">Peer-reviewed research on federated reinforcement learning, 6G edge orchestration, and edge scheduling. This list contains my two published papers only.</p>
+        </div>
+        <div class="projects">${cards}</div>
+      </section>`;
+  }
+
   function renderProjects() {
     const projects = (Array.isArray(DATA.projects) ? DATA.projects : []).filter(Boolean);
     const themes = ["ember", "cobalt", "moss", "plum", "sand"];
@@ -385,7 +431,7 @@
         <div class="section-intro">
           <h2 class="section-title reveal" id="projects-title">Things I've <em>built.</em></h2>
           <p class="section-lede reveal" style="--delay: 0.06s">
-            A collection of projects I've designed, coded, and shipped from start to finish. Open the notes on any card for a quick look at the idea, the build, and what I took away from it.
+            Software and web projects I have designed and developed, alongside selected research resources. Open the notes on a card for more context.
           </p>
         </div>
         <div class="projects">${projectCards}</div>
@@ -506,7 +552,7 @@
   }
 
   function renderContent() {
-    $("#content").innerHTML = [renderHome(), renderProjects(), renderAbout()].join("");
+    $("#content").innerHTML = [renderHome(), renderPublications(), renderProjects(), renderAbout()].join("");
   }
 
   /* ------------------------------------------------------------------------

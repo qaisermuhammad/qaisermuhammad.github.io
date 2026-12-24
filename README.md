@@ -4,7 +4,7 @@ A responsive, data-driven personal portfolio built with HTML, CSS, and vanilla J
 
 ## Personalization
 
-Most page content is stored in `site-data.js`. Update this file to change profile details, research interests, projects, links, skills, and contact text. Layout and interactions are implemented in `app.js` and `styles.css`.
+Most page content is stored in `site-data.js`. Update this file to change profile details, research interests, the two published-paper entries, projects, links, skills, and contact text. Layout and interactions are implemented in `app.js` and `styles.css`.
 
 ## Published papers
 
@@ -19,6 +19,8 @@ The portfolio intentionally lists exactly these two published papers:
 Other manuscripts under review are not listed as published papers.
 
 ## Websites and projects
+
+The Publications section is separate from Projects. It lists exactly the two published journal papers above; manuscripts under review are excluded.
 
 - Ijaz & Co Management System: https://ims-qaiser.vercel.app/
 - LedgerIQ / ACCA Hub (admin portal): https://accahub.vercel.app/admin
