@@ -84,10 +84,12 @@
 
   const SECTIONS = [
     { id: "home", index: "01", navLabel: "Home", short: "Home", kicker: "Hello" },
-    { id: "publications", index: "02", navLabel: "Publications", short: "Papers", kicker: "Published Research" },
-    { id: "projects", index: "03", navLabel: "Projects", short: "Projects", kicker: "Selected Projects" },
-    { id: "about", index: "04", navLabel: "About", short: "About", kicker: "About Me" },
-    { id: "contact", index: "05", navLabel: "Contact", short: "Contact", kicker: "Contact" },
+    { id: "about", index: "02", navLabel: "About", short: "About", kicker: "About Me" },
+    { id: "research", index: "03", navLabel: "Research", short: "Research", kicker: "Research Areas" },
+    { id: "publications", index: "04", navLabel: "Publications", short: "Papers", kicker: "Publications" },
+    { id: "projects", index: "05", navLabel: "Projects", short: "Projects", kicker: "Projects & Software" },
+    { id: "approach", index: "06", navLabel: "Research Approach", short: "Approach", kicker: "Research Approach" },
+    { id: "contact", index: "07", navLabel: "Contact", short: "Contact", kicker: "Contact" },
   ];
 
   const sectionById = (id) => SECTIONS.find((item) => item.id === id);
@@ -211,7 +213,10 @@
   }
 
   function renderTopbar() {
-    const note = profile.updated ? `Portfolio · Updated ${profile.updated}` : "Portfolio & selected projects";
+    const site = DATA.site || {};
+    const note = profile.updated
+      ? `Portfolio · Updated ${profile.updated}`
+      : site.topbarNote || "Portfolio & selected projects";
     $("#topbar-note").textContent = note;
     $("#quick-btn-icon").innerHTML = ICONS.search;
     $("#quick-kbd").textContent = shortcutLabel;
@@ -250,6 +255,9 @@
     const home = DATA.home || {};
     const stats = (Array.isArray(home.stats) ? home.stats : []).filter((stat) => stat && (stat.value || stat.label));
     const now = home.now;
+    const themes = (Array.isArray(DATA.research && DATA.research.items) ? DATA.research.items : [])
+      .filter((item) => item && item.title)
+      .slice(0, 4);
 
     return `
       <section class="section section--home" id="home" aria-labelledby="home-title">
@@ -287,56 +295,100 @@
               </dl>`
             : ""
         }
+        ${
+          themes.length
+            ? `<div class="home-themes reveal">
+                <div class="home-themes__head">
+                  <h3>Research themes</h3>
+                  <a href="#research">Explore research ${ICONS.arrowRight}</a>
+                </div>
+                <ul>${themes.map((item) => `<li><a href="#research">${esc(item.title)}</a></li>`).join("")}</ul>
+              </div>`
+            : ""
+        }
+      </section>`;
+  }
+
+  function renderResearch() {
+    const research = DATA.research || {};
+    const items = (Array.isArray(research.items) ? research.items : []).filter(
+      (item) => item && (item.title || item.text)
+    );
+    const cards = items
+      .map(
+        (item, index) => `
+          <article class="skill-card research-card reveal" style="--delay: ${Math.min((index % 2) * 0.07, 0.1).toFixed(2)}s">
+            <div class="skill-card__top">
+              <span class="skill-card__icon" aria-hidden="true">${ICONS.compass}</span>
+              <span class="skill-card__num">${pad2(index + 1)}</span>
+            </div>
+            <h3 class="skill-card__title">${esc(item.title || "")}</h3>
+            ${item.text ? `<p class="research-card__text">${rich(item.text)}</p>` : ""}
+            ${tagsMarkup(item.tags, `${item.title || "Research"} topics`)}
+          </article>`
+      )
+      .join("");
+
+    return `
+      <section class="section" id="research" aria-labelledby="research-title">
+        ${sectionHead("research", items.length ? `${items.length} areas` : "")}
+        <div class="section-intro">
+          <h2 class="section-title reveal" id="research-title">${rich(research.statement || "Research")}</h2>
+          ${research.lede ? `<p class="section-lede reveal" style="--delay: 0.06s">${rich(research.lede)}</p>` : ""}
+        </div>
+        <div class="skills-grid research-grid">${cards}</div>
       </section>`;
   }
 
   function renderPublications() {
-    const publications = (Array.isArray(DATA.publications) ? DATA.publications : []).filter(Boolean);
-    const cards = publications.map((paper, index) => {
-      const number = String(index + 1).padStart(2, "0");
-      const links = (Array.isArray(paper.links) ? paper.links : []).filter(
-        (link) => link && link.label && safeUrl(link.url)
-      );
-      return `
-        <article class="project publication-card reveal" style="--delay: ${Math.min(index * 0.08, 0.16).toFixed(2)}s">
-          <div class="project__cover project__cover--cobalt">
-            <div class="project__cover-top">
-              <span class="project__case">Publication ${number}</span>
-              <span class="project__category">${esc(paper.journal || "Published research")}</span>
+    const publications = DATA.publications || {};
+    const items = (Array.isArray(publications.items) ? publications.items : []).filter(
+      (item) => item && (item.title || item.text)
+    );
+    const cards = items
+      .map((item, index) => {
+        const links = (Array.isArray(item.links) ? item.links : []).filter(
+          (link) => link && link.label && safeUrl(link.url)
+        );
+        return `
+          <article class="project publication-card reveal" style="--delay: ${Math.min((index % 2) * 0.08, 0.1).toFixed(2)}s">
+            <div class="project__body">
+              <p class="publication-card__type">${esc(item.type || "")}</p>
+              <div class="project__title-row">
+                <h3 class="project__title">${esc(item.title || "")}</h3>
+                ${item.year ? `<span class="project__year">${esc(item.year)}</span>` : ""}
+              </div>
+              ${item.text ? `<p class="project__blurb">${rich(item.text)}</p>` : ""}
+              ${
+                links.length
+                  ? `<ul class="project__links" aria-label="Publication links">${links
+                      .map(
+                        (link) =>
+                          `<li><a href="${esc(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)}${ICONS.arrowUpRight}</a></li>`
+                      )
+                      .join("")}</ul>`
+                  : ""
+              }
             </div>
-            <span class="project__index" aria-hidden="true">${number}</span>
-            <span class="project__art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          </div>
-          <div class="project__body">
-            <div class="project__title-row">
-              <h3 class="project__title">${esc(paper.title || "")}</h3>
-              ${paper.year ? `<span class="project__year">${esc(paper.year)}</span>` : ""}
-            </div>
-            ${paper.summary ? `<p class="project__blurb">${rich(paper.summary)}</p>` : ""}
-            <div class="project__outcome">
-              <span class="project__outcome-value">${esc(paper.journal || "Published")}</span>
-              <span class="project__outcome-label">Published journal article</span>
-            </div>
-            ${links.length ? `<ul class="project__links" aria-label="Publication links">${links.map((link) =>
-              `<li><a href="${esc(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)}${ICONS.arrowUpRight}</a></li>`
-            ).join("")}</ul>` : ""}
-          </div>
-        </article>`;
-    }).join("");
+          </article>`;
+      })
+      .join("");
 
     return `
       <section class="section" id="publications" aria-labelledby="publications-title">
-        ${sectionHead("publications", publications.length ? "2 published papers" : "")}
+        ${sectionHead("publications", items.length ? `${items.length} confirmed` : "")}
         <div class="section-intro">
-          <h2 class="section-title reveal" id="publications-title">Published <em>research.</em></h2>
-          <p class="section-lede reveal" style="--delay: 0.06s">Peer-reviewed research on federated reinforcement learning, 6G edge orchestration, and edge scheduling. This list contains my two published papers only.</p>
+          <h2 class="section-title reveal" id="publications-title">${rich(publications.statement || "Publications")}</h2>
+          ${publications.lede ? `<p class="section-lede reveal" style="--delay: 0.06s">${rich(publications.lede)}</p>` : ""}
         </div>
-        <div class="projects">${cards}</div>
+        <div class="projects publication-grid">${cards}</div>
+        ${publications.note ? `<p class="publication-note reveal">${rich(publications.note)}</p>` : ""}
       </section>`;
   }
 
   function renderProjects() {
     const projects = (Array.isArray(DATA.projects) ? DATA.projects : []).filter(Boolean);
+    const projectSection = DATA.projectSection || {};
     const themes = ["ember", "cobalt", "moss", "plum", "sand"];
 
     const projectCards = projects
@@ -429,12 +481,15 @@
       <section class="section" id="projects" aria-labelledby="projects-title">
         ${sectionHead("projects", projects.length ? `${projects.length} projects` : "")}
         <div class="section-intro">
-          <h2 class="section-title reveal" id="projects-title">Things I've <em>built.</em></h2>
-          <p class="section-lede reveal" style="--delay: 0.06s">
-            Software and web projects I have designed and developed, alongside selected research resources. Open the notes on a card for more context.
-          </p>
+          <h2 class="section-title reveal" id="projects-title">${rich(projectSection.statement || "Things I've *built.*")}</h2>
+          ${projectSection.lede ? `<p class="section-lede reveal" style="--delay: 0.06s">${rich(projectSection.lede)}</p>` : ""}
         </div>
         <div class="projects">${projectCards}</div>
+        ${
+          projectSection.progressNote
+            ? `<aside class="projects-note reveal"><strong>Research in progress</strong><p>${rich(projectSection.progressNote)}</p></aside>`
+            : ""
+        }
       </section>`;
   }
 
@@ -443,6 +498,9 @@
     const groups = (Array.isArray(DATA.skillGroups) ? DATA.skillGroups : []).filter(Boolean);
     const paragraphs = (Array.isArray(about.paragraphs) ? about.paragraphs : []).filter(Boolean);
     const facts = about.facts;
+    const factItems = (Array.isArray(facts && facts.items) ? facts.items : []).filter(
+      (item) => item && (item.label || item.text)
+    );
 
     const cards = groups
       .map((group, index) => {
@@ -485,6 +543,18 @@
                   </div>
                   ${facts.title ? `<p class="now-card__title">${rich(facts.title)}</p>` : ""}
                   ${facts.note ? `<p class="now-card__note">${rich(facts.note)}</p>` : ""}
+                  ${
+                    factItems.length
+                      ? `<ul class="fact-list">${factItems
+                          .map((item) => `<li><strong>${esc(item.label || "")}</strong><span>${rich(item.text || "")}</span></li>`)
+                          .join("")}</ul>`
+                      : ""
+                  }
+                  ${
+                    facts.linkLabel && safeUrl(facts.linkUrl)
+                      ? `<a class="now-card__link" href="${esc(safeUrl(facts.linkUrl))}">${esc(facts.linkLabel)}${ICONS.arrowUpRight}</a>`
+                      : ""
+                  }
                 </aside>`
               : ""
           }
@@ -511,6 +581,35 @@
               </div>`
             : ""
         }
+      </section>`;
+  }
+
+  function renderApproach() {
+    const approach = DATA.approach || {};
+    const items = (Array.isArray(approach.items) ? approach.items : []).filter(
+      (item) => item && (item.title || item.text)
+    );
+    const cards = items
+      .map(
+        (item, index) => `
+          <article class="skill-card approach-card reveal" style="--delay: ${Math.min(index * 0.05, 0.12).toFixed(2)}s">
+            <div class="skill-card__top">
+              <span class="skill-card__icon" aria-hidden="true">${ICONS.check}</span>
+              <span class="skill-card__num">${pad2(index + 1)}</span>
+            </div>
+            <h3 class="skill-card__title">${esc(item.title || "")}</h3>
+            ${item.text ? `<p class="research-card__text">${rich(item.text)}</p>` : ""}
+          </article>`
+      )
+      .join("");
+
+    return `
+      <section class="section" id="approach" aria-labelledby="approach-title">
+        ${sectionHead("approach")}
+        <div class="section-intro">
+          <h2 class="section-title reveal" id="approach-title">${rich(approach.statement || "Research approach")}</h2>
+        </div>
+        <div class="skills-grid approach-grid">${cards}</div>
       </section>`;
   }
 
@@ -541,18 +640,26 @@
           </p>
           <h2 class="cta__title" id="cta-title">${rich(contact.headline || "")}</h2>
           ${contact.text ? `<p class="cta__text">${rich(contact.text)}</p>` : ""}
+          ${contact.profilesNote ? `<p class="cta__text cta__profiles">${rich(contact.profilesNote)}</p>` : ""}
         </div>
         ${contactActions ? `<div class="cta__actions">${contactActions}</div>` : ""}
       </section>
       <div class="footer-bar">
-        <p class="footer-bar__copy">© ${year} ${esc(profile.name)}. Designed &amp; built from scratch.</p>
+        <p class="footer-bar__copy">© ${year} ${esc(profile.name)}. Academic and software portfolio.</p>
         ${profile.updated ? `<p class="footer-bar__meta">Last updated ${esc(profile.updated)}</p>` : ""}
         <a class="footer-bar__top" href="#home">Back to top ${ICONS.arrowUp}</a>
       </div>`;
   }
 
   function renderContent() {
-    $("#content").innerHTML = [renderHome(), renderPublications(), renderProjects(), renderAbout()].join("");
+    $("#content").innerHTML = [
+      renderHome(),
+      renderAbout(),
+      renderResearch(),
+      renderPublications(),
+      renderProjects(),
+      renderApproach(),
+    ].join("");
   }
 
   /* ------------------------------------------------------------------------
