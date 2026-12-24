@@ -1,0 +1,11 @@
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Vercel CLI
+.vercel
+
+# Local artifacts
+*.log
