@@ -1,14 +1,14 @@
 /* Qaiser's portfolio content. Layout and visual styling come from the template. */
 window.SITE = {
   site: {
-    title: "Qaiser | Researcher in AI, Edge Computing & 6G",
+    title: "Qaiser Muhammad Abdur Rehman | Researcher in AI, Edge Computing & 6G",
     description:
-      "Academic and software portfolio of Qaiser, a software engineering researcher working on scalable edge computing, 6G, AI-driven orchestration, and independently developed software.",
+      "Academic and software portfolio of Qaiser Muhammad Abdur Rehman, a software engineering researcher working on scalable edge computing, 6G, AI-driven orchestration, and independently developed software.",
     topbarNote: "Academic · Research · Software portfolio",
   },
 
   profile: {
-    name: "Qaiser",
+    name: "Qaiser Muhammad Abdur Rehman",
     initials: "Q",
     eyebrow: "Software engineering · AI research",
     role: "Researcher in AI, Edge Computing & 6G",
@@ -29,7 +29,7 @@ window.SITE = {
   home: {
     statement: "Building intelligent systems for a *scalable* edge.",
     summary:
-      "I’m Qaiser, a software engineering researcher exploring how AI can make edge computing more scalable, reliable, and efficient for future 6G networks. My work sits at the intersection of edge computing, machine learning, and network-aware orchestration—with a focus on reproducible, simulation-driven research.",
+      "I’m Qaiser Muhammad Abdur Rehman, a software engineering researcher exploring how AI can make edge computing more scalable, reliable, and efficient for future 6G networks. My work sits at the intersection of edge computing, machine learning, and network-aware orchestration—with a focus on reproducible, simulation-driven research.",
     now: {
       label: "Current focus",
       title: "Scalability of edge computing in 6G",

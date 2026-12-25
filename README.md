@@ -1,6 +1,6 @@
-# Qaiser — Research & Software Portfolio
+# Qaiser Muhammad Abdur Rehman — Research & Software Portfolio
 
-A polished, static academic and software portfolio for Qaiser, a software engineering researcher working on edge computing, AI-driven orchestration, and 6G. No framework, no build step, no dependencies: just HTML, CSS, and vanilla JavaScript. Ready to deploy on GitHub Pages, Vercel, or any static host.
+A polished, static academic and software portfolio for Qaiser Muhammad Abdur Rehman, a software engineering researcher working on edge computing, AI-driven orchestration, and 6G. No framework, no build step, no dependencies: just HTML, CSS, and vanilla JavaScript. Ready to deploy on GitHub Pages, Vercel, or any static host.
 
 > The portfolio content is maintained in [`site-data.js`](site-data.js). The original academic profile, research topics, publications, software entries, and contact links have been carried into this template.
 
@@ -31,7 +31,7 @@ No `npm install`, no compile step. Edit a file, refresh the page.
 | `app.js` | Renders the page from `site-data.js` and powers the interactions. |
 | `styles.css` | All styling: colors, fonts, layout, responsive rules, and print styles. |
 | `assets/favicon.svg` | Browser tab icon with a Q mark. |
-| `assets/og-image.png` | 1200 × 630 social-sharing preview image for Qaiser's research portfolio. |
+| `assets/og-image.png` | 1200 × 630 social-sharing preview image for Qaiser Muhammad Abdur Rehman's research portfolio. |
 
 ### Features
 

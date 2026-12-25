@@ -177,7 +177,7 @@
 
         <div class="hero">
           ${profile.eyebrow ? `<p class="eyebrow">${esc(profile.eyebrow)}</p>` : ""}
-          <h1 class="hero__name">${esc(profile.name)}</h1>
+          <h1 class="hero__name${profile.name.length > 18 ? " hero__name--long" : ""}">${esc(profile.name)}</h1>
           ${profile.role ? `<p class="hero__role">${esc(profile.role)}</p>` : ""}
           ${profile.bio ? `<p class="hero__bio">${rich(profile.bio)}</p>` : ""}
         </div>
