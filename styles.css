@@ -1816,7 +1816,7 @@ a.side-contact__row:hover span {
    -------------------------------------------------------------------------- */
 
 .site-footer {
-  padding: clamp(3.2rem, 6.5vw, 5.25rem) var(--gutter) 2rem;
+  padding: clamp(3.2rem, 6.5vw, 5.25rem) var(--gutter) 0;
 }
 
 .cta {
@@ -2563,7 +2563,7 @@ a.side-contact__row:hover span {
   }
 
   .site-footer {
-    padding: 2.75rem 1.25rem 1.5rem;
+    padding: 2.75rem 1.25rem 0;
   }
 
   .section-head {
