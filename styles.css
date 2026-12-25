@@ -867,6 +867,10 @@ a.side-contact__row:hover span {
   padding-top: clamp(1.5rem, 3.2vw, 2.5rem);
 }
 
+#home {
+  scroll-margin-top: clamp(3.5rem, 4.4vw, 4rem);
+}
+
 .section-head {
   display: flex;
   align-items: center;
@@ -2389,6 +2393,10 @@ a.side-contact__row:hover span {
   .section--home {
     padding-top: clamp(1.5rem, 3.5vw, 2.25rem);
   }
+
+  #home {
+    scroll-margin-top: 0;
+  }
 }
 
 @media (max-width: 820px) {
@@ -3253,19 +3261,14 @@ a.side-contact__row:hover span {
 }
 
 .site-footer .cta {
-  min-height: calc(100vh - 5rem);
+  min-height: calc(100vh - 7.75rem);
   align-items: center;
-  scroll-margin-top: 2.5rem;
+  scroll-margin-top: 3.875rem;
 }
 
 @media (max-width: 1099px) {
   .site-footer .cta {
-    scroll-margin-top: 10px;
-  }
-}
-
-@media (max-width: 560px) {
-  .site-footer .cta {
-    scroll-margin-top: 12px;
+    min-height: 0;
+    scroll-margin-top: 0;
   }
 }
